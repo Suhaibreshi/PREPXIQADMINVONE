@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 const PUBLIC_FILE = /(\.(.*))$/;
 const AUTH_PATHS = ['/auth/login', '/auth/register', '/api'];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith('/_next') || pathname.startsWith('/fonts') || PUBLIC_FILE.test(pathname)) {

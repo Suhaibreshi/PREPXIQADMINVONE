@@ -1,15 +1,15 @@
-import { createServerComponentClient } from '@supabase/auth-helpers-nextjs';
+import { createServerClient } from '@supabase/auth-helpers-nextjs';
 import { cookies } from 'next/headers';
 import { prisma } from './prisma';
 import type { Role, User as PrismaUser } from '@prisma/client';
 
 export type AuthContext = {
   user: PrismaUser;
-  session: Awaited<ReturnType<ReturnType<typeof createServerComponentClient>['auth']['getSession']>>['data']['session'];
+  session: Awaited<ReturnType<ReturnType<typeof createServerClient>['auth']['getSession']>>['data']['session'];
 };
 
 export async function getServerAuthContext() {
-  const supabase = createServerComponentClient({ cookies });
+  const supabase = createServerClient({ cookies });
   const {
     data: { session },
     error,
